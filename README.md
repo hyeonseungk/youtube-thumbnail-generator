@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouTube Thumbnail Generator
 
-## Getting Started
+React 기반 Next.js 앱입니다. 인물사진 1장과 필수 문구 최대 5개를 받아 OpenAI Image API로 유튜브 썸네일 후보 5개를 생성합니다.
 
-First, run the development server:
+## Setup
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+`.env.local`에 OpenAI API 키를 넣습니다.
+
+```bash
+OPENAI_API_KEY=sk-proj-your-key
+```
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000`을 엽니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## OpenAI Settings
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+기본값은 다음과 같습니다.
 
-## Learn More
+```bash
+OPENAI_IMAGE_MODEL=gpt-image-2
+OPENAI_IMAGE_SIZE=1536x864
+```
 
-To learn more about Next.js, take a look at the following resources:
+`gpt-image-2`는 16:9에 가까운 `1536x864` 같은 임의 해상도를 지원합니다. 다른 이미지 모델을 쓰는 경우 해당 모델이 지원하는 크기로 `OPENAI_IMAGE_SIZE`를 바꾸세요.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+현재 구현은 요청한 1번 방식대로 문구 렌더링까지 이미지 모델에 맡깁니다. OpenAI 문서상 이미지 모델은 텍스트 렌더링이 개선되었지만 완벽하지 않을 수 있으므로 결과 후보의 문구 정확도는 화면에서 확인해야 합니다.
