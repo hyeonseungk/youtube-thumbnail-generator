@@ -19,6 +19,7 @@ type Thumbnail = {
   dataUrl: string;
 };
 
+const CANDIDATE_COUNT = 4;
 const MAX_PHRASES = 5;
 const MAX_UPLOAD_SIZE = 50 * 1024 * 1024;
 const DEFAULT_PERSON_IMAGE_URL = "/api/default-person-image";
@@ -220,7 +221,7 @@ export default function Home() {
           </div>
           <div className="hidden items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm font-medium text-zinc-700 sm:flex">
             <Sparkles className="size-4 text-amber-500" />
-            후보 5개
+            후보 {CANDIDATE_COUNT}개
           </div>
         </div>
       </header>
@@ -372,7 +373,7 @@ export default function Home() {
             ) : (
               <>
                 <ImagePlus className="size-4" />
-                후보 5개 생성
+                후보 {CANDIDATE_COUNT}개 생성
               </>
             )}
           </button>
@@ -403,7 +404,7 @@ export default function Home() {
 
           <div className="grid gap-4 md:grid-cols-2">
             {isGenerating
-              ? Array.from({ length: 5 }).map((_, index) => (
+              ? Array.from({ length: CANDIDATE_COUNT }).map((_, index) => (
                   <div
                     key={index}
                     className="aspect-video rounded-lg border border-zinc-200 bg-white shadow-sm"

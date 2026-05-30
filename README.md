@@ -1,6 +1,6 @@
 # YouTube Thumbnail Generator
 
-React 기반 Next.js 앱입니다. 인물사진 1장과 필수 문구 최대 5개를 받아 OpenAI Image API로 유튜브 썸네일 후보 5개를 생성합니다.
+React 기반 Next.js 앱입니다. 인물사진 1장과 필수 문구 최대 5개를 받아 OpenAI Image API로 유튜브 썸네일 후보 4개를 생성합니다.
 
 ## Setup
 

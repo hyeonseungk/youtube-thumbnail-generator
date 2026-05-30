@@ -37,12 +37,6 @@ const CANDIDATE_DIRECTIONS = [
     subjectScale:
       "Make the person smaller so typography and planning visuals take more space.",
   },
-  {
-    concept:
-      "minimal premium creator thumbnail with restrained typography, generous negative space, and a confident portrait",
-    subjectScale:
-      "Use an asymmetrical layout with the person placed off-center and medium-sized.",
-  },
 ];
 
 type PersonImage = {
